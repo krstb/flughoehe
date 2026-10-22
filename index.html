@@ -68,7 +68,7 @@
         <div id="flughoeheGroup" class="bg-gray-900 border border-gray-700 p-3 rounded-lg space-y-2 transition-colors duration-300">
             <label for="flughoeheInput" class="text-xs font-bold text-gray-400 uppercase">Flughöhe</label>
             <div class="flex items-stretch gap-2">
-                <input type="text" id="flughoeheInput" placeholder="10.000" oninput="berechneHoehe()" onblur="formatInput(this)" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
+                <input type="text" id="flughoeheInput" inputmode="decimal" placeholder="10.000" oninput="berechneHoehe()" onblur="formatInput(this)" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
                 <button id="flughoeheUnit" onclick="toggleUnit('flughoehe')" class="flex-shrink-0 bg-gray-700 text-gray-300 font-bold py-2 px-4 rounded-md hover:bg-gray-600 transition-colors duration-200 active:scale-95 text-lg">ft</button>
             </div>
         </div>
@@ -77,7 +77,7 @@
         <div id="meereshoeheGroup" class="bg-gray-900 border border-gray-700 p-3 rounded-lg space-y-2 transition-colors duration-300">
             <label for="meereshoeheInput" class="text-xs font-bold text-gray-400 uppercase">Lokale Meereshöhe</label>
             <div class="flex items-stretch gap-2">
-                <input type="text" id="meereshoeheInput" placeholder="494" oninput="berechneHoehe()" onblur="formatInput(this)" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
+                <input type="text" id="meereshoeheInput" inputmode="decimal" placeholder="494" oninput="berechneHoehe()" onblur="formatInput(this)" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
                 <button id="meereshoeheUnit" onclick="toggleUnit('meereshoehe')" class="flex-shrink-0 bg-gray-700 text-gray-300 font-bold py-2 px-4 rounded-md hover:bg-gray-600 transition-colors duration-200 active:scale-95 text-lg">m</button>
             </div>
         </div>
