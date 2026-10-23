@@ -67,7 +67,7 @@
     <div id="flughoeheGroup" class="bg-gray-900 border border-gray-700 p-3 rounded-lg space-y-2 transition-colors duration-300">
       <label for="flughoeheInput" class="text-xs font-bold text-gray-400 uppercase">Flughöhe</label>
       <div class="flex items-stretch gap-2">
-        <input type="text" id="flughoeheInput" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="10.000" oninput="handleInput(this)" onblur="formatInput(this)" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
+        <input type="text" id="flughoeheInput" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="10.000" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
         <button id="flughoeheUnit" onclick="toggleUnit('flughoehe')" class="flex-shrink-0 bg-gray-700 text-gray-300 font-bold py-2 px-4 rounded-md hover:bg-gray-600 transition-colors duration-200 active:scale-95 text-lg">ft</button>
       </div>
     </div>
@@ -76,7 +76,7 @@
     <div id="meereshoeheGroup" class="bg-gray-900 border border-gray-700 p-3 rounded-lg space-y-2 transition-colors duration-300">
       <label for="meereshoeheInput" class="text-xs font-bold text-gray-400 uppercase">Lokale Meereshöhe</label>
       <div class="flex items-stretch gap-2">
-        <input type="text" id="meereshoeheInput" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="494" oninput="handleInput(this)" onblur="formatInput(this)" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
+        <input type="text" id="meereshoeheInput" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="494" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 w-full min-w-0 transition-colors duration-300">
         <button id="meereshoeheUnit" onclick="toggleUnit('meereshoehe')" class="flex-shrink-0 bg-gray-700 text-gray-300 font-bold py-2 px-4 rounded-md hover:bg-gray-600 transition-colors duration-200 active:scale-95 text-lg">m</button>
       </div>
     </div>
@@ -117,8 +117,9 @@
     
     let isLightMode = false;
 
-    // Wandelt Punkte live beim Tippen in Kommas um
-    function handleInput(inputElement) {
+    // Wandelt Punkte live beim Tippen in Kommas um, lässt den Wert sonst unformatiert
+    function handleInput(e) {
+      const inputElement = e.target;
       let cursorPosition = inputElement.selectionStart;
       let originalValue = inputElement.value;
 
@@ -142,11 +143,20 @@
       berechneHoehe();
     }
 
+    // Entfernt Tausenderpunkte beim Anklicken für flüssiges Bearbeiten
+    function handleFocus(e) {
+      const rawValue = e.target.value.replace(/\./g, '');
+      if (rawValue) {
+        e.target.value = rawValue;
+      }
+    }
+
     function cleanAndParse(value) {
       if (typeof value !== 'string') return 0;
       return parseFloat(value.replace(/\./g, '').replace(/,/g, '.')) || 0;
     }
 
+    // Formatiert das Eingabefeld nach der Eingabe (bei blur) mit 1000er-Punkten
     function formatInput(inputElement) {
       const value = inputElement.value;
       if (value) {
@@ -307,18 +317,28 @@
     }
 
     window.onload = function() {
+      const flughoeheInput = document.getElementById('flughoeheInput');
+      const meereshoeheInput = document.getElementById('meereshoeheInput');
+
       document.getElementById('flughoeheUnit').textContent = localStorage.getItem('flughoeheUnit') || 'ft';
       document.getElementById('meereshoeheUnit').textContent = localStorage.getItem('meereshoeheUnit') || 'm';
       document.getElementById('ergebnisUnit').textContent = localStorage.getItem('ergebnisUnit') || 'm';
 
       const gespeicherteFlughoeheInput = localStorage.getItem('flughoeheInput');
       if (gespeicherteFlughoeheInput) {
-        document.getElementById('flughoeheInput').value = gespeicherteFlughoeheInput;
+        flughoeheInput.value = gespeicherteFlughoeheInput;
       }
       const gespeicherteMeereshoeheInput = localStorage.getItem('meereshoeheInput');
       if (gespeicherteMeereshoeheInput) {
-        document.getElementById('meereshoeheInput').value = gespeicherteMeereshoeheInput;
+        meereshoeheInput.value = gespeicherteMeereshoeheInput;
       }
+
+      // Event Listener registrieren
+      [flughoeheInput, meereshoeheInput].forEach(input => {
+        input.addEventListener('input', handleInput);
+        input.addEventListener('focus', handleFocus);
+        input.addEventListener('blur', (e) => formatInput(e.target));
+      });
 
       applyTheme();
       berechneHoehe();
