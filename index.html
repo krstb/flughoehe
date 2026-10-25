@@ -316,7 +316,7 @@
       document.getElementById('invertButton').classList.toggle('hover:text-yellow-700', isLightMode);
     }
 
-    window.onload = function() {
+            window.onload = function() {
       const flughoeheInput = document.getElementById('flughoeheInput');
       const meereshoeheInput = document.getElementById('meereshoeheInput');
 
@@ -327,10 +327,12 @@
       const gespeicherteFlughoeheInput = localStorage.getItem('flughoeheInput');
       if (gespeicherteFlughoeheInput) {
         flughoeheInput.value = gespeicherteFlughoeheInput;
+        formatInput(flughoeheInput); // Hier wird die Formatierung nach dem Laden erzwungen
       }
       const gespeicherteMeereshoeheInput = localStorage.getItem('meereshoeheInput');
       if (gespeicherteMeereshoeheInput) {
         meereshoeheInput.value = gespeicherteMeereshoeheInput;
+        formatInput(meereshoeheInput); // Hier ebenfalls
       }
 
       // Event Listener registrieren
