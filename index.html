@@ -86,7 +86,7 @@
 
     <!-- Ausgabegruppe: AGL-Höhe -->
     <div id="ergebnisGroup" class="bg-gray-900 border border-gray-700 p-3 rounded-lg space-y-2 transition-colors duration-300">
-      <label class="text-xs font-bold text-gray-400 uppercase">AGL-Höhe (HöheüberGrund)</label>
+      <label class="text-xs font-bold text-gray-400 uppercase">AGL-Höhe (Höhe über Grund)</label>
       <div class="flex items-stretch gap-2">
         <p id="ergebnis" class="flex-grow bg-gray-800 border border-gray-600 rounded-md p-2 text-lg text-yellow-400 text-right font-mono w-full min-w-0 flex items-center justify-end transition-colors duration-300"></p>
         <button id="ergebnisUnit" onclick="toggleErgebnisUnit()" class="flex-shrink-0 bg-gray-700 text-gray-300 font-bold py-2 px-4 rounded-md hover:bg-gray-600 transition-colors duration-200 active:scale-95 text-lg">m</button>
@@ -340,7 +340,6 @@
           setMindestHoehe();
         }
       }
-
 
       // Event Listener registrieren
       [flughoeheInput, meereshoeheInput].forEach(input => {
