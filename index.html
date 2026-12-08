@@ -328,17 +328,17 @@
       if (gespeicherteFlughoeheInput) {
         flughoeheInput.value = gespeicherteFlughoeheInput;
         formatInput(flughoeheInput); // Hier wird die Formatierung nach dem Laden erzwungen
+      } else {
+        flughoeheInput.value = '2000';
+        formatInput(flughoeheInput);
       }
-            const gespeicherteMeereshoeheInput = localStorage.getItem('meereshoeheInput');
+      const gespeicherteMeereshoeheInput = localStorage.getItem('meereshoeheInput');
       if (gespeicherteMeereshoeheInput) {
         meereshoeheInput.value = gespeicherteMeereshoeheInput;
         formatInput(meereshoeheInput); // Hier ebenfalls
       } else {
         meereshoeheInput.value = '494';
         formatInput(meereshoeheInput);
-        if (!gespeicherteFlughoeheInput) {
-          setMindestHoehe();
-        }
       }
 
       // Event Listener registrieren
